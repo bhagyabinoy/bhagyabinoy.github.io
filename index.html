@@ -217,6 +217,7 @@
   }
   .case-num { font-family: var(--mono); font-size: .8rem; letter-spacing: .12em; color: var(--red); }
   .case-title { font-size: clamp(2.4rem, 5vw, 4rem); margin: .5rem 0 .8rem; }
+  .case-title .case-sub { display: block; font-size: .5em; line-height: 1.1; margin-top: .35rem; color: var(--ink-2); }
   .case-hook { font-size: 1.08rem; font-weight: 500; color: var(--ink-2); max-width: 32rem; }
   .case-facts { margin-top: 1.4rem; display: grid; gap: .9rem; }
   .case-facts dt { font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
@@ -444,7 +445,7 @@
     <!-- 01 EVO-LIMS -->
     <article class="case reveal">
       <div>
-        <p class="case-num">01 / 04 · Socius · Odoo 19</p>
+        <p class="case-num">01 / 05 · Socius · Odoo 19</p>
         <h3 class="case-title display">Evo-LIMS</h3>
         <p class="case-hook">A lab information system on Odoo 19, ready for 21 CFR Part 11, for pharmaceutical, environmental and microbiology labs.</p>
         <dl class="case-facts">
@@ -476,7 +477,7 @@
     <!-- 02 FCS PAYMENT MODULE -->
     <article class="case reveal">
       <div>
-        <p class="case-num">02 / 04 · Socius · Odoo 18</p>
+        <p class="case-num">02 / 05 · Socius · Odoo 18</p>
         <h3 class="case-title display">FCS <span class="red">Payment</span> Module</h3>
         <p class="case-hook">A custom Odoo 18 payment provider that connects the NMI gateway to the web shop, the POS and event registration.</p>
         <dl class="case-facts">
@@ -505,10 +506,42 @@
       </div>
     </article>
 
-    <!-- 03 LLM BACKEND -->
+    <!-- 03 AYLA FORECASTING -->
     <article class="case reveal">
       <div>
-        <p class="case-num">03 / 04 · Spericorn · Django</p>
+        <p class="case-num">03 / 05 · Socius · FastAPI</p>
+        <h3 class="case-title display">Ayla Forecasting <span class="case-sub">— Financial Forecasting Backend</span></h3>
+        <p class="case-hook">A FastAPI backend for enterprise financial forecasting, connected to SAP Business One.</p>
+        <dl class="case-facts">
+          <div><dt>Problem</dt><dd>Finance teams needed forecasts and valuations built on their ERP data, with several scenarios, review and approval, and reports they could share.</dd></div>
+          <div><dt>My role</dt><dd>Developed the backend: multi-role JWT authentication, SAP Business One integration, DCF/NPV/IRR valuation engines, multi-scenario planning (base, best and worst case), sensitivity analysis, anomaly detection, comment threads, approval workflows, automated PDF/Excel reports and Ollama LLM integration.</dd></div>
+        </dl>
+        <div class="tags"><span class="tag">FastAPI</span><span class="tag">Python</span><span class="tag">SQLAlchemy</span><span class="tag">Pandas</span><span class="tag">Scikit-learn</span><span class="tag">Ollama</span></div>
+      </div>
+      <div class="case-side">
+        <div class="case-big"><span class="n">3</span><p>planning scenarios for every forecast: base, best and worst case</p></div>
+        <!-- TODO (Bhagya): add a measured result, e.g. forecast time saved or users -->
+        <div class="case-big todo"><span class="n">?</span><p><strong>Result to add:</strong> one number (time to produce a forecast, or users).</p></div>
+        <figure class="diagram">
+          <svg viewBox="0 0 420 210" role="img" aria-label="Diagram: SAP Business One data flows into the FastAPI forecasting backend with role-based JWT sign-in, which runs DCF, NPV and IRR valuation, base, best and worst case scenarios, an Ollama LLM integration, and produces PDF and Excel reports">
+            <rect class="d-box" x="8" y="79" width="100" height="52" rx="10"/><text class="d-text" x="58" y="102" text-anchor="middle">SAP Business</text><text class="d-sub" x="58" y="119" text-anchor="middle">One</text>
+            <rect class="d-box hot" x="136" y="62" width="120" height="86" rx="12"/><text class="d-text light" x="196" y="98" text-anchor="middle">FastAPI backend</text><text class="d-sub light" x="196" y="116" text-anchor="middle">JWT · roles</text>
+            <rect class="d-box" x="288" y="4" width="126" height="44" rx="10"/><text class="d-text" x="351" y="23" text-anchor="middle">Valuation</text><text class="d-sub" x="351" y="38" text-anchor="middle">DCF · NPV · IRR</text>
+            <rect class="d-box" x="288" y="56" width="126" height="44" rx="10"/><text class="d-text" x="351" y="75" text-anchor="middle">Scenarios</text><text class="d-sub" x="351" y="90" text-anchor="middle">base · best · worst</text>
+            <rect class="d-box" x="288" y="108" width="126" height="44" rx="10"/><text class="d-text" x="351" y="127" text-anchor="middle">Ollama LLM</text><text class="d-sub" x="351" y="142" text-anchor="middle">LLM integration</text>
+            <rect class="d-box" x="288" y="160" width="126" height="44" rx="10"/><text class="d-text" x="351" y="179" text-anchor="middle">Reports</text><text class="d-sub" x="351" y="194" text-anchor="middle">PDF · Excel</text>
+            <path class="d-line" d="M108 105 L134 105"/>
+            <path class="d-line" d="M256 78 L286 30"/><path class="d-line" d="M256 96 L286 80"/><path class="d-line" d="M256 114 L286 130"/><path class="d-line" d="M256 132 L286 180"/>
+          </svg>
+          <figcaption>How it fits together</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- 04 LLM BACKEND -->
+    <article class="case reveal">
+      <div>
+        <p class="case-num">04 / 05 · Spericorn · Django</p>
         <h3 class="case-title display">LLM REST <span class="red">API</span></h3>
         <p class="case-hook">A Django REST service that runs graph-based AI workflows on self-hosted Llama and OpenAI models.</p>
         <dl class="case-facts">
@@ -535,10 +568,10 @@
       </div>
     </article>
 
-    <!-- 04 COSTAR -->
+    <!-- 05 COSTAR -->
     <article class="case reveal">
       <div>
-        <p class="case-num">04 / 04 · Socius · Flask</p>
+        <p class="case-num">05 / 05 · Socius · Flask</p>
         <h3 class="case-title display">Costar <span class="red">ETL</span></h3>
         <p class="case-hook">An enterprise Flask platform that runs data pipelines between Odoo and external systems.</p>
         <dl class="case-facts">
@@ -572,22 +605,16 @@
     <h3 class="display">More <span class="red">projects</span></h3>
     <div class="cards">
       <article class="card reveal">
-        <p class="card-num">05</p>
+        <p class="card-num">06</p>
         <h4 class="card-title">SIGB Test Suite — Desktop Test Automation App</h4>
         <p class="card-desc">A modern desktop GUI application built with Python and CustomTkinter for automated test execution and browser automation. Features continuous server polling to fetch and run encoded test scripts, automated Chrome/Firefox driver version management, cross-platform packaging via PyInstaller, and real-time status reporting back to the server.</p>
         <div class="tags"><span class="tag">Python</span><span class="tag">CustomTkinter</span><span class="tag">Selenium</span><span class="tag">PyInstaller</span><span class="tag">WebDriver</span></div>
       </article>
       <article class="card reveal">
-        <p class="card-num">06</p>
+        <p class="card-num">07</p>
         <h4 class="card-title">Authvia Payment — SMS-Based Text2Pay Integration</h4>
         <p class="card-desc">An Odoo 18 payment module integrating Authvia's Text2Pay gateway for SMS-based payments. Built HMAC-SHA256 token authentication, automated customer provisioning with phone validation, payment conversation pipeline with 7-day expiration, and end-to-end order automation — from payment receipt through delivery and invoice posting.</p>
         <div class="tags"><span class="tag">Odoo 18</span><span class="tag">Authvia API</span><span class="tag">HMAC-SHA256</span><span class="tag">Python</span><span class="tag">OWL</span></div>
-      </article>
-      <article class="card reveal">
-        <p class="card-num">07</p>
-        <h4 class="card-title">Ayla Forecasting — Financial Forecasting Backend</h4>
-        <p class="card-desc">A FastAPI-based enterprise financial forecasting system with multi-role JWT authentication, SAP Business One ERP integration, and DCF/NPV/IRR valuation engines. Features multi-scenario planning (base/best/worst case), sensitivity analysis, anomaly detection, collaborative comment threads, approval workflows, and automated PDF/Excel report generation.</p>
-        <div class="tags"><span class="tag">FastAPI</span><span class="tag">Python</span><span class="tag">SQLAlchemy</span><span class="tag">Pandas</span><span class="tag">Scikit-learn</span><span class="tag">Ollama</span></div>
       </article>
       <article class="card reveal">
         <p class="card-num">08</p>

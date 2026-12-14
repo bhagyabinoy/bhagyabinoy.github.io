@@ -16,7 +16,7 @@ The site is served by GitHub Pages from the `production` branch.
 
 ## Editing the case studies
 
-The four case studies in `#work` each have a dashed "Result to add" box. Replace it with a real, measured number (and delete the `<!-- TODO -->` comment above it) before showing the page to recruiters.
+The five case studies in `#work` each have a dashed "Result to add" box. Replace it with a real, measured number (and delete the `<!-- TODO -->` comment above it) before showing the page to recruiters.
 
 Colours live in the `:root` block at the top of the `<style>`: change `--red`, `--sage`, `--paper` and `--ink` to restyle the whole page.
 
