@@ -13,16 +13,24 @@
 <!-- Open Graph -->
 <meta property="og:type" content="profile"/>
 <meta property="og:title" content="B. Bhagya Binoy — Software Engineer &amp; Python/Odoo Developer"/>
-<meta property="og:description" content="Software Engineer with 4+ years building Python backends and Odoo solutions — Django, Flask, FastAPI, Odoo custom modules, LangChain/LLM integrations, and cloud platforms."/>
+<meta property="og:description" content="Software Engineer with 5+ years building Python backends and Odoo solutions — Django, Flask, FastAPI, Odoo custom modules, LangChain/LLM integrations, and cloud platforms."/>
 <meta property="og:url" content="https://bhagyabinoy.github.io/"/>
 <meta property="og:site_name" content="B. Bhagya Binoy"/>
+<meta property="og:image" content="https://bhagyabinoy.github.io/og-image.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="B. Bhagya Binoy, Software Engineer and Python/Odoo Developer"/>
 
 <!-- Twitter Card -->
-<meta name="twitter:card" content="summary"/>
+<meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="B. Bhagya Binoy — Software Engineer &amp; Python/Odoo Developer"/>
-<meta name="twitter:description" content="Software Engineer with 4+ years building Python backends and Odoo solutions — Django, Flask, FastAPI, Odoo custom modules, LangChain/LLM integrations, and cloud platforms."/>
+<meta name="twitter:description" content="Software Engineer with 5+ years building Python backends and Odoo solutions — Django, Flask, FastAPI, Odoo custom modules, LangChain/LLM integrations, and cloud platforms."/>
+<meta name="twitter:image" content="https://bhagyabinoy.github.io/og-image.png"/>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml"/>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet"/>
 <script type="application/ld+json">
 {
@@ -32,10 +40,8 @@
   "jobTitle": "Software Engineer",
   "url": "https://bhagyabinoy.github.io/",
   "email": "mailto:bhagyabinoy@gmail.com",
-  "telephone": "+91-9567381188",
   "address": {
     "@type": "PostalAddress",
-    "addressLocality": "Varkala, Trivandrum",
     "addressRegion": "Kerala",
     "addressCountry": "IN"
   },
@@ -53,11 +59,12 @@
     --blue: #2557a7;
     --gold: #c9a84c;
     --gold-light: #e8c97a;
+    --gold-dark: #7d6420;
     --cream: #f8f5ef;
     --warm-white: #fdfcfa;
     --text: #1c1c2e;
     --text-mid: #4a4a6a;
-    --text-light: #8888aa;
+    --text-light: #66668a;
     --border: rgba(37,87,167,0.15);
   }
 
@@ -321,6 +328,8 @@
     line-height: 1.2;
   }
   .section-title em { font-style: italic; color: var(--blue); }
+  #experience .section-label, #projects .section-label, #certifications .section-label { color: var(--gold-dark); }
+  .timeline-period { color: var(--gold-dark); }
 
   /* ── EXPERIENCE ── */
   #experience { background: var(--warm-white); }
@@ -358,7 +367,6 @@
   .timeline-period {
     font-family: 'DM Mono', monospace;
     font-size: 0.72rem;
-    color: var(--gold);
     letter-spacing: 0.08em;
     margin-bottom: 0.4rem;
   }
@@ -402,7 +410,7 @@
 
   .skills-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
     gap: 1.5rem;
   }
 
@@ -445,7 +453,7 @@
 
   .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
     gap: 2rem;
   }
 
@@ -501,7 +509,7 @@
 
   .certs-list {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
     gap: 1.2rem;
   }
 
@@ -591,9 +599,9 @@
     resize: none;
   }
   .form-group input:focus,
-  .form-group textarea:focus { border-color: var(--gold); }
+  .form-group textarea:focus { border-color: var(--gold); outline: 2px solid var(--gold); outline-offset: 2px; }
   .form-group input::placeholder,
-  .form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
+  .form-group textarea::placeholder { color: rgba(255,255,255,0.5); }
 
   .btn-send {
     align-self: flex-start;
@@ -615,6 +623,18 @@
     box-shadow: 0 8px 24px rgba(201,168,76,0.3);
   }
 
+  .btn-send:disabled { opacity: 0.6; cursor: wait; }
+  .form-status { font-size: 0.85rem; color: rgba(255,255,255,0.8); min-height: 1.2em; }
+  .form-status.error { color: #ffb4a8; }
+
+  /* ── MOBILE MENU ── */
+  .nav-toggle {
+    display: none;
+    background: none; border: 1px solid var(--border);
+    color: var(--navy); font-size: 1.3rem; line-height: 1;
+    padding: 0.4rem 0.7rem; cursor: pointer;
+  }
+
   /* ── FOOTER ── */
   footer {
     background: #080f1e;
@@ -630,7 +650,7 @@
   .footer-logo span { color: var(--gold); }
   .footer-copy {
     font-size: 0.75rem;
-    color: rgba(255,255,255,0.25);
+    color: rgba(255,255,255,0.6);
   }
 
   /* ── ANIMATIONS ── */
@@ -665,7 +685,17 @@
   /* ── RESPONSIVE ── */
   @media (max-width: 900px) {
     nav { padding: 1rem 2rem; }
-    .nav-links { display: none; }
+    .nav-toggle { display: block; }
+    .nav-links {
+      display: none;
+      position: absolute; top: 100%; left: 0; right: 0;
+      flex-direction: column; gap: 0;
+      background: var(--warm-white);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a { display: block; padding: 1rem 2rem; }
+    #hero { padding: 0; }
     #hero { grid-template-columns: 1fr; }
     .hero-left { padding: 8rem 2.5rem 4rem; }
     .hero-right { padding: 3rem 2.5rem 5rem; }
@@ -674,14 +704,25 @@
     footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1.5rem 2rem; }
     .scroll-indicator { display: none; }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .hero-eyebrow, .hero-name, .hero-tagline, .hero-cta, .hero-stats, .hero-about, .hero-contacts,
+    .timeline-item, .skill-card, .project-card, .cert-item { opacity: 1 !important; transform: none !important; }
+  }
 </style>
+<noscript><style>
+  .timeline-item, .skill-card, .project-card, .cert-item { opacity: 1; transform: none; }
+</style></noscript>
 </head>
 <body>
 
 <!-- NAV -->
 <nav id="navbar">
   <a class="nav-logo" href="#hero">B. Bhagya Binoy</a>
-  <ul class="nav-links">
+  <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+  <ul class="nav-links" id="nav-links">
     <li><a href="#experience">Experience</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#projects">Projects</a></li>
@@ -698,14 +739,14 @@
     <p class="hero-tagline">Python specialist with expertise in Django, Flask, FastAPI, Odoo, LangChain, and cloud platforms — crafting robust backends, AI-powered APIs, and scalable data pipelines across diverse industries.</p>
     <div class="hero-cta">
       <a href="#contact" class="btn-primary">Get in Touch</a>
-      <a href="#experience" class="btn-outline">View Work</a>
+      <a href="#projects" class="btn-outline">View Work</a>
     </div>
   </div>
 
   <div class="hero-right">
     <div class="hero-stats">
       <div class="stat">
-        <div class="stat-number">4+</div>
+        <div class="stat-number">5+</div>
         <div class="stat-label">Years Experience</div>
       </div>
       <div class="stat">
@@ -723,21 +764,21 @@
     </div>
 
     <p class="hero-about">
-      Software Engineer with 4+ years of experience in Python backend development across fintech, e-commerce, healthcare, and AI domains. Proficient in Django, Flask, FastAPI, Odoo, Celery, Docker, and AWS — with hands-on experience integrating LLMs, third-party APIs, and building end-to-end automated workflows that deliver real business value.
+      Software Engineer with 5+ years of experience in Python backend development across fintech, e-commerce, healthcare, and AI domains. Proficient in Django, Flask, FastAPI, Odoo, Celery, Docker, and AWS — with hands-on experience integrating LLMs, third-party APIs, and building end-to-end automated workflows that deliver real business value.
     </p>
 
     <div class="hero-contacts">
       <a href="mailto:bhagyabinoy@gmail.com">
-        <span class="icon">✉</span> bhagyabinoy@gmail.com
+        <span class="icon" aria-hidden="true">✉</span> bhagyabinoy@gmail.com
       </a>
-      <a href="https://github.com/bhagyabinoy/" target="_blank">
-        <span class="icon">⌥</span> github.com/bhagyabinoy
+      <a href="https://github.com/bhagyabinoy/" target="_blank" rel="noopener">
+        <span class="icon" aria-hidden="true">⌥</span> github.com/bhagyabinoy
       </a>
-      <a href="https://linkedin.com/in/bbhagyabinoy" target="_blank">
-        <span class="icon">in</span> linkedin.com/in/bbhagyabinoy
+      <a href="https://linkedin.com/in/bbhagyabinoy" target="_blank" rel="noopener">
+        <span class="icon" aria-hidden="true">in</span> linkedin.com/in/bbhagyabinoy
       </a>
       <a href="tel:+919567381188">
-        <span class="icon">☎</span> +91 9567381188
+        <span class="icon" aria-hidden="true">☎</span> +91 9567381188
       </a>
     </div>
 
@@ -763,7 +804,7 @@
         <li>Built the SIGB Test Suite — a CustomTkinter desktop app for automated test execution with continuous server polling, browser driver management, and cross-platform PyInstaller packaging.</li>
         <li>Developed Costar, an enterprise Flask-based ETL platform integrating Odoo with external systems using Celery, Redis, Prometheus metrics, and Gunicorn multi-worker deployment.</li>
         <li>Implemented Evo-LIMS on Odoo 19 — a 21 CFR Part 11-ready Laboratory Information Management System with AI lab assistant, electronic signatures, client portal (TOTP/Passkey 2FA), and 8 role-specific dashboards.</li>
-        <li>Delivered custom Odoo 18 payment modules (FCS Payment & AuthVia) integrating NMI gateway and Authvia Text2Pay with full automated order fulfillment pipelines.</li>
+        <li>Delivered custom Odoo 18 payment modules (FCS Payment & Authvia) integrating NMI gateway and Authvia Text2Pay with full automated order fulfillment pipelines.</li>
         <li>Built a nonprofit Donation Management System on Odoo 18 with three-tier fund restriction handling, automated journal entries, NMI recurring subscriptions, and AML compliance reporting.</li>
         <li>Developed an enterprise financial forecasting backend (Ayla) using FastAPI, SAP B1 integration, DCF/NPV/IRR valuation engines, multi-scenario planning, and Ollama LLM integration.</li>
       </ul>
@@ -898,7 +939,7 @@
 
     <div class="project-card">
       <div class="project-num">04</div>
-      <div class="project-title">Payment AuthVia — SMS-Based Text2Pay Integration</div>
+      <div class="project-title">Authvia Payment — SMS-Based Text2Pay Integration</div>
       <div class="project-desc">An Odoo 18 payment module integrating Authvia's Text2Pay gateway for SMS-based payments. Built HMAC-SHA256 token authentication, automated customer provisioning with phone validation, payment conversation pipeline with 7-day expiration, and end-to-end order automation — from payment receipt through delivery and invoice posting.</div>
       <div class="project-tags">
         <span class="tag">Odoo 18</span><span class="tag">Authvia API</span><span class="tag">HMAC-SHA256</span><span class="tag">Python</span><span class="tag">OWL</span>
@@ -952,8 +993,8 @@
 
     <div class="project-card">
       <div class="project-num">10</div>
-      <div class="project-title">Boeing Aircraft Parts Scraper — Stealth Automation Bot</div>
-      <div class="project-desc">An advanced Selenium bot for extracting aircraft parts data from Boeing's commercial fleet portal. Implemented undetected ChromeDriver for anti-bot evasion, MFA/OTP flow automation, session persistence via cookie management, batch processing of 20 parts per request, multi-warehouse inventory extraction, and structured JSON export — complete with alternative part suggestions and pricing.</div>
+      <div class="project-title">Boeing Aircraft Parts Data Extraction Tool</div>
+      <div class="project-desc">A Selenium automation tool for extracting aircraft parts data from Boeing's commercial fleet portal. Implemented reliable browser sessions with undetected ChromeDriver, MFA/OTP flow automation, session persistence via cookie management, batch processing of 20 parts per request, multi-warehouse inventory extraction, and structured JSON export — complete with alternative part suggestions and pricing.</div>
       <div class="project-tags">
         <span class="tag">Python</span><span class="tag">Selenium</span><span class="tag">Undetected ChromeDriver</span><span class="tag">MFA Automation</span><span class="tag">JSON</span>
       </div>
@@ -1013,49 +1054,49 @@
 
   <div class="certs-list">
     <div class="cert-item">
-      <div class="cert-icon">🎓</div>
+      <div class="cert-icon" aria-hidden="true">🎓</div>
       <div>
         <div class="cert-name">M.Tech — Industrial Engineering & Management</div>
         <div class="cert-issuer">APJ Abdul Kalam Technological University · 2022 · CGPA 9.45/10</div>
       </div>
     </div>
     <div class="cert-item">
-      <div class="cert-icon">🎓</div>
+      <div class="cert-icon" aria-hidden="true">🎓</div>
       <div>
         <div class="cert-name">B.Tech — Mechanical Engineering</div>
         <div class="cert-issuer">APJ Abdul Kalam Technological University · 2019 · CGPA 7.54/10</div>
       </div>
     </div>
     <div class="cert-item">
-      <div class="cert-icon">☁</div>
+      <div class="cert-icon" aria-hidden="true">☁</div>
       <div>
         <div class="cert-name">AWS QuickSight</div>
         <div class="cert-issuer">LinkedIn Learning · April 2023</div>
       </div>
     </div>
     <div class="cert-item">
-      <div class="cert-icon">🤖</div>
+      <div class="cert-icon" aria-hidden="true">🤖</div>
       <div>
         <div class="cert-name">Artificial Intelligence Internship</div>
         <div class="cert-issuer">Cokonet Academy · July – September 2022</div>
       </div>
     </div>
     <div class="cert-item">
-      <div class="cert-icon">🗄</div>
+      <div class="cert-icon" aria-hidden="true">🗄</div>
       <div>
         <div class="cert-name">MongoDB Developer & Administrator</div>
         <div class="cert-issuer">Simplilearn · June 2022</div>
       </div>
     </div>
     <div class="cert-item">
-      <div class="cert-icon">🧪</div>
+      <div class="cert-icon" aria-hidden="true">🧪</div>
       <div>
         <div class="cert-name">Learning Selenium</div>
         <div class="cert-issuer">LinkedIn Learning · April 2023</div>
       </div>
     </div>
     <div class="cert-item">
-      <div class="cert-icon">🐍</div>
+      <div class="cert-icon" aria-hidden="true">🐍</div>
       <div>
         <div class="cert-name">Flask Python Training</div>
         <div class="cert-issuer">Great Learning Academy · July 2022</div>
@@ -1071,30 +1112,36 @@
     <h2 class="section-title">Get in <em>Touch</em></h2>
     <p class="contact-text">Open to new opportunities, collaborations, and interesting conversations. Feel free to reach out through any channel.</p>
     <div class="contact-details">
-      <div class="contact-row"><span class="c-icon">✉</span> bhagyabinoy@gmail.com</div>
-      <div class="contact-row"><span class="c-icon">☎</span> +91 9567381188 · +91 9446170268</div>
-      <div class="contact-row"><span class="c-icon">📍</span> Varkala, Trivandrum, Kerala, India</div>
-      <div class="contact-row"><span class="c-icon">in</span> linkedin.com/in/bbhagyabinoy</div>
-      <div class="contact-row"><span class="c-icon">⌥</span> github.com/bhagyabinoy</div>
+      <div class="contact-row"><span class="c-icon" aria-hidden="true">✉</span> bhagyabinoy@gmail.com</div>
+      <div class="contact-row"><span class="c-icon" aria-hidden="true">☎</span> +91 9567381188 · +91 9446170268</div>
+      <div class="contact-row"><span class="c-icon" aria-hidden="true">📍</span> Varkala, Trivandrum, Kerala, India</div>
+      <div class="contact-row"><span class="c-icon" aria-hidden="true">in</span> linkedin.com/in/bbhagyabinoy</div>
+      <div class="contact-row"><span class="c-icon" aria-hidden="true">⌥</span> github.com/bhagyabinoy</div>
     </div>
   </div>
 
   <div>
-    <div class="contact-form">
+    <!-- To deliver messages straight to your inbox, create a free form at a static-form service
+         such as Formspree and put its endpoint in data-endpoint, e.g.
+         data-endpoint="https://formspree.io/f/YOUR_FORM_ID".
+         While data-endpoint is empty, Send opens the visitor's email app with the message filled in. -->
+    <form class="contact-form" id="contact-form" data-endpoint="" data-email="bhagyabinoy@gmail.com" novalidate>
       <div class="form-group">
-        <label>Your Name</label>
-        <input type="text" placeholder="e.g. Priya Sharma"/>
+        <label for="cf-name">Your Name</label>
+        <input id="cf-name" name="name" type="text" autocomplete="name" placeholder="e.g. Priya Sharma" required/>
       </div>
       <div class="form-group">
-        <label>Email Address</label>
-        <input type="email" placeholder="you@example.com"/>
+        <label for="cf-email">Email Address</label>
+        <input id="cf-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required/>
       </div>
       <div class="form-group">
-        <label>Message</label>
-        <textarea rows="5" placeholder="Tell me about your project or opportunity..."></textarea>
+        <label for="cf-message">Message</label>
+        <textarea id="cf-message" name="message" rows="5" placeholder="Tell me about your project or opportunity..." required></textarea>
       </div>
-      <button class="btn-send" onclick="handleSend()">Send Message →</button>
-    </div>
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"/>
+      <button class="btn-send" type="submit">Send Message →</button>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
   </div>
 </section>
 
@@ -1124,18 +1171,61 @@
     '.timeline-item, .skill-card, .project-card, .cert-item'
   ).forEach(el => observer.observe(el));
 
-  // Contact form handler
-  function handleSend() {
-    const btn = document.querySelector('.btn-send');
-    btn.textContent = 'Message Sent ✓';
-    btn.style.background = '#4caf7d';
-    btn.style.color = '#fff';
-    setTimeout(() => {
-      btn.textContent = 'Send Message →';
-      btn.style.background = '';
-      btn.style.color = '';
-    }, 3000);
+  // Mobile menu
+  const navToggle = document.querySelector('.nav-toggle');
+  const navLinks = document.getElementById('nav-links');
+  navToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  navLinks.addEventListener('click', (e) => {
+    if (e.target.closest('a')) {
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.setAttribute('aria-label', 'Open menu');
+    }
+  });
+
+  // Contact form: posts to a form service when data-endpoint is set,
+  // otherwise opens the visitor's email app. Only reports success when it is real.
+  const form = document.getElementById('contact-form');
+  const statusEl = form.querySelector('.form-status');
+  const sendBtn = form.querySelector('.btn-send');
+  function setStatus(text, isError) {
+    statusEl.textContent = text;
+    statusEl.classList.toggle('error', !!isError);
   }
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      setStatus('Please fill in your name, a valid email and a message.', true);
+      form.reportValidity();
+      return;
+    }
+    const data = new FormData(form);
+    const endpoint = form.dataset.endpoint;
+    if (!endpoint) {
+      const subject = 'Portfolio enquiry from ' + data.get('name');
+      const body = data.get('message') + '\n\n— ' + data.get('name') + ' (' + data.get('email') + ')';
+      window.location.href = 'mailto:' + form.dataset.email +
+        '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      setStatus('Your email app should open with the message ready to send.');
+      return;
+    }
+    sendBtn.disabled = true;
+    setStatus('Sending…');
+    try {
+      const res = await fetch(endpoint, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      form.reset();
+      setStatus('Thanks, your message was sent. I\'ll reply soon.');
+    } catch (err) {
+      setStatus('Sorry, the message could not be sent. Please email ' + form.dataset.email + ' instead.', true);
+    } finally {
+      sendBtn.disabled = false;
+    }
+  });
 </script>
 </body>
 </html>
