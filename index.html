@@ -444,7 +444,7 @@
     <!-- 01 EVO-LIMS -->
     <article class="case reveal">
       <div>
-        <p class="case-num">01 / 03 · Socius · Odoo 19</p>
+        <p class="case-num">01 / 04 · Socius · Odoo 19</p>
         <h3 class="case-title display">Evo-LIMS</h3>
         <p class="case-hook">A lab information system on Odoo 19, ready for 21 CFR Part 11, for pharmaceutical, environmental and microbiology labs.</p>
         <dl class="case-facts">
@@ -473,10 +473,42 @@
       </div>
     </article>
 
-    <!-- 02 LLM BACKEND -->
+    <!-- 02 FCS PAYMENT MODULE -->
     <article class="case reveal">
       <div>
-        <p class="case-num">02 / 03 · Spericorn · Django</p>
+        <p class="case-num">02 / 04 · Socius · Odoo 18</p>
+        <h3 class="case-title display">FCS <span class="red">Payment</span> Module</h3>
+        <p class="case-hook">A custom Odoo 18 payment provider that connects the NMI gateway to the web shop, the POS and event registration.</p>
+        <dl class="case-facts">
+          <div><dt>Problem</dt><dd>Payments from three sales channels had to go through one NMI gateway in Odoo, with orders fulfilled automatically once paid.</dd></div>
+          <div><dt>My role</dt><dd>Built the payment provider addon: NMI integration across e-commerce, POS and event registration, POS terminal registration, secure API communication, card and ACH/E-Cheque payments, and automated fulfilment from order confirmation to stock picking to invoice.</dd></div>
+        </dl>
+        <div class="tags"><span class="tag">Odoo 18</span><span class="tag">Python</span><span class="tag">NMI API</span><span class="tag">PostgreSQL</span><span class="tag">QWeb</span></div>
+      </div>
+      <div class="case-side">
+        <div class="case-big"><span class="n">3</span><p>sales channels on one gateway: web shop, POS and event registration</p></div>
+        <!-- TODO (Bhagya): add a measured result, e.g. payments processed or manual steps removed -->
+        <div class="case-big todo"><span class="n">?</span><p><strong>Result to add:</strong> one number (payments processed, or manual steps removed).</p></div>
+        <figure class="diagram">
+          <svg viewBox="0 0 420 210" role="img" aria-label="Diagram: the web shop, POS and event registration send payments to the FCS payment provider in Odoo 18, which charges through the NMI gateway by card or ACH and then confirms the order, creates the stock picking and posts the invoice">
+            <rect class="d-box" x="8" y="8" width="96" height="44" rx="10"/><text class="d-text" x="56" y="35" text-anchor="middle">Web shop</text>
+            <rect class="d-box" x="8" y="83" width="96" height="44" rx="10"/><text class="d-text" x="56" y="110" text-anchor="middle">POS</text>
+            <rect class="d-box" x="8" y="158" width="96" height="44" rx="10"/><text class="d-text" x="56" y="185" text-anchor="middle">Events</text>
+            <rect class="d-box hot" x="140" y="62" width="118" height="86" rx="12"/><text class="d-text light" x="199" y="98" text-anchor="middle">FCS provider</text><text class="d-sub light" x="199" y="116" text-anchor="middle">Odoo 18</text>
+            <rect class="d-box" x="292" y="8" width="122" height="52" rx="10"/><text class="d-text" x="353" y="31" text-anchor="middle">NMI gateway</text><text class="d-sub" x="353" y="48" text-anchor="middle">card · ACH</text>
+            <rect class="d-box" x="292" y="104" width="122" height="98" rx="10"/><text class="d-text" x="353" y="128" text-anchor="middle">Fulfilment</text><text class="d-sub" x="353" y="148" text-anchor="middle">order confirmed</text><text class="d-sub" x="353" y="166" text-anchor="middle">→ stock picking</text><text class="d-sub" x="353" y="184" text-anchor="middle">→ invoice</text>
+            <path class="d-line" d="M104 30 L138 80"/><path class="d-line" d="M104 105 L138 105"/><path class="d-line" d="M104 180 L138 130"/>
+            <path class="d-line" d="M262 80 L290 40" style="marker-start:url(#arrow)"/><path class="d-line" d="M258 130 L290 150"/>
+          </svg>
+          <figcaption>How it fits together</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- 03 LLM BACKEND -->
+    <article class="case reveal">
+      <div>
+        <p class="case-num">03 / 04 · Spericorn · Django</p>
         <h3 class="case-title display">LLM REST <span class="red">API</span></h3>
         <p class="case-hook">A Django REST service that runs graph-based AI workflows on self-hosted Llama and OpenAI models.</p>
         <dl class="case-facts">
@@ -503,10 +535,10 @@
       </div>
     </article>
 
-    <!-- 03 COSTAR -->
+    <!-- 04 COSTAR -->
     <article class="case reveal">
       <div>
-        <p class="case-num">03 / 03 · Socius · Flask</p>
+        <p class="case-num">04 / 04 · Socius · Flask</p>
         <h3 class="case-title display">Costar <span class="red">ETL</span></h3>
         <p class="case-hook">An enterprise Flask platform that runs data pipelines between Odoo and external systems.</p>
         <dl class="case-facts">
@@ -540,16 +572,10 @@
     <h3 class="display">More <span class="red">projects</span></h3>
     <div class="cards">
       <article class="card reveal">
-        <p class="card-num">04</p>
+        <p class="card-num">05</p>
         <h4 class="card-title">SIGB Test Suite — Desktop Test Automation App</h4>
         <p class="card-desc">A modern desktop GUI application built with Python and CustomTkinter for automated test execution and browser automation. Features continuous server polling to fetch and run encoded test scripts, automated Chrome/Firefox driver version management, cross-platform packaging via PyInstaller, and real-time status reporting back to the server.</p>
         <div class="tags"><span class="tag">Python</span><span class="tag">CustomTkinter</span><span class="tag">Selenium</span><span class="tag">PyInstaller</span><span class="tag">WebDriver</span></div>
-      </article>
-      <article class="card reveal">
-        <p class="card-num">05</p>
-        <h4 class="card-title">FCS Payment Module — Odoo 18 Payment Gateway</h4>
-        <p class="card-desc">A custom Odoo 18 payment provider addon integrating the NMI payment gateway across e-commerce, POS, and event registration channels. Implemented automated order fulfillment (order confirmation → stock picking → invoice generation), POS terminal registration, secure API communication, and multi-method payment support (card & ACH/E-Cheque).</p>
-        <div class="tags"><span class="tag">Odoo 18</span><span class="tag">Python</span><span class="tag">NMI API</span><span class="tag">PostgreSQL</span><span class="tag">QWeb</span></div>
       </article>
       <article class="card reveal">
         <p class="card-num">06</p>
