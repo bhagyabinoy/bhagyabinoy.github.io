@@ -28,7 +28,7 @@
 <meta name="twitter:image" content="https://bhagyabinoy.github.io/og-image.png"/>
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml"/>
-<meta name="theme-color" content="#b8322a"/>
+<meta name="theme-color" content="#1f3a68"/>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -55,17 +55,19 @@
 </script>
 <style>
   :root {
-    --red: #b8322a;      /* warm brick red: picks up the bindi and lips in the portrait */
-    --red-dark: #8f251f;
-    --red-soft: #f08a7e; /* for text on the dark skills band */
-    --sage: #5f6b58;     /* from the leaf in the portrait */
-    --ink: #161412;
-    --ink-2: #2b2723;
-    --muted: #5b554e;
-    --paper: #f4efe6;    /* the portrait's beige */
-    --sand: #e7dfd2;
-    --white: #fffdf9;
-    --line: rgba(22,20,18,0.12);
+    --accent: #1f3a68;      /* deep navy */
+    --accent-dark: #152a4d;
+    --accent-soft: #e2c48a; /* warm sand-gold, for text on the dark skills band */
+    --sand-deep: #e2cfa9;   /* warm sand circle behind the portrait */
+    --bronze: #7a5c2e;      /* warm brown for one stat card */
+    --ink: #14213d;
+    --ink-2: #26324d;
+    --muted: #4f5565;
+    --paper: #f5efe4;       /* warm sand page background */
+    --sand: #ece3d2;
+    --white: #fffdf8;
+    --error: #9b2c22;
+    --line: rgba(20,33,61,0.12);
     --display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
     --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
     --mono: 'JetBrains Mono', ui-monospace, monospace;
@@ -84,7 +86,7 @@
     -webkit-font-smoothing: antialiased;
   }
   a { color: inherit; }
-  :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
   .skip-link {
     position: absolute; left: 1rem; top: -3rem; z-index: 200;
     background: var(--ink); color: var(--white); padding: .6rem 1rem; border-radius: 6px;
@@ -99,7 +101,7 @@
     line-height: .92;
     letter-spacing: .005em;
   }
-  .red { color: var(--red); }
+  .accent { color: var(--accent); }
   .eyebrow {
     font-family: var(--mono);
     font-size: .78rem;
@@ -107,7 +109,7 @@
     text-transform: uppercase;
     color: var(--muted);
   }
-  .eyebrow .dash { color: var(--red); }
+  .eyebrow .dash { color: var(--accent); }
   section { position: relative; padding: clamp(4.5rem, 10vw, 8rem) var(--pad); }
   .section-head { display: flex; align-items: end; justify-content: space-between; gap: 2rem; flex-wrap: wrap; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
   .section-title { font-size: clamp(2.8rem, 7vw, 5.5rem); margin-top: .6rem; }
@@ -120,8 +122,8 @@
     text-decoration: none; border: 2px solid var(--ink);
     transition: transform .2s, background .2s, color .2s, box-shadow .2s;
   }
-  .btn-red { background: var(--red); border-color: var(--red); color: var(--white); box-shadow: 0 10px 24px rgba(184,50,42,.28); }
-  .btn-red:hover { background: var(--red-dark); border-color: var(--red-dark); transform: translateY(-2px); }
+  .btn-accent { background: var(--accent); border-color: var(--accent); color: var(--white); box-shadow: 0 10px 24px rgba(31,58,104,.28); }
+  .btn-accent:hover { background: var(--accent-dark); border-color: var(--accent-dark); transform: translateY(-2px); }
   .btn-ghost { background: transparent; color: var(--ink); }
   .btn-ghost:hover { background: var(--ink); color: var(--white); transform: translateY(-2px); }
 
@@ -130,21 +132,21 @@
     position: fixed; inset: 0 0 auto 0; z-index: 100; height: var(--nav-h);
     display: flex; align-items: center; justify-content: space-between;
     padding: 0 var(--pad);
-    background: rgba(244,239,230,.86);
+    background: rgba(245,239,228,.86);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid transparent;
     transition: border-color .3s;
   }
   nav.scrolled { border-color: var(--line); }
   .nav-logo { font-family: var(--display); font-size: 1.45rem; text-transform: uppercase; white-space: nowrap; text-decoration: none; letter-spacing: .02em; }
-  .nav-logo span { color: var(--red); }
+  .nav-logo span { color: var(--accent); }
   .nav-links { display: flex; gap: .4rem; list-style: none; }
   .nav-links a {
     display: block; padding: .5rem .95rem; border-radius: 999px;
     font-size: .85rem; font-weight: 500; text-decoration: none; color: var(--ink-2);
     transition: background .2s, color .2s;
   }
-  .nav-links a:hover, .nav-links a.active { background: var(--red); color: var(--white); }
+  .nav-links a:hover, .nav-links a.active { background: var(--accent); color: var(--white); }
   .nav-toggle { display: none; background: none; border: 2px solid var(--ink); border-radius: 999px; padding: .35rem .8rem; font: 600 .85rem var(--sans); cursor: pointer; color: var(--ink); }
 
   /* ── hero ── */
@@ -160,13 +162,13 @@
   .hero-cta { display: flex; gap: .9rem; flex-wrap: wrap; margin-top: 2rem; }
   .hero-meta { display: flex; gap: 1.4rem; flex-wrap: wrap; margin-top: 2.2rem; font-size: .88rem; color: var(--muted); }
   .hero-meta a { text-decoration: none; border-bottom: 1px solid var(--line); }
-  .hero-meta a:hover { color: var(--red); border-color: var(--red); }
+  .hero-meta a:hover { color: var(--accent); border-color: var(--accent); }
 
   .hero-visual { position: relative; height: 100%; min-height: 30rem; display: flex; align-items: center; justify-content: center; padding-top: 4rem; }
   .hero-name {
     position: absolute; top: 3%; right: 0; text-align: right;
     font-size: clamp(3.6rem, 7.4vw, 7.6rem);
-    color: var(--red); z-index: 0; user-select: none; white-space: nowrap;
+    color: var(--accent); z-index: 0; user-select: none; white-space: nowrap;
   }
   .portrait {
     position: relative; z-index: 1;
@@ -175,12 +177,12 @@
   }
   .portrait::before {
     content: ''; position: absolute; inset: 0;
-    border-radius: 50%; background: var(--sage);
+    border-radius: 50%; background: var(--sand-deep);
     transform: translate(5%, 4%);
   }
   .portrait img {
     position: relative; display: block; width: 100%; height: 100%;
-    border-radius: 50%; box-shadow: 0 24px 50px rgba(22,20,18,.18);
+    border-radius: 50%; box-shadow: 0 24px 50px rgba(20,33,61,.18);
   }
   .portrait-badge {
     position: absolute; z-index: 3; left: 0; bottom: 12%;
@@ -198,8 +200,8 @@
     background: var(--ink); color: var(--white);
     box-shadow: 0 14px 30px rgba(0,0,0,.12);
   }
-  .stat:nth-child(1) { background: var(--red); }
-  .stat:nth-child(3) { background: var(--sage); }
+  .stat:nth-child(1) { background: var(--accent); }
+  .stat:nth-child(3) { background: var(--bronze); }
   .stat-num { font-family: var(--display); font-size: clamp(3rem, 6vw, 4.6rem); line-height: 1; }
   .stat-label { margin-top: .6rem; font-size: .92rem; line-height: 1.35; opacity: .92; }
   .stat-src { margin-top: .35rem; font-family: var(--mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; opacity: .92; }
@@ -213,31 +215,31 @@
     background: var(--paper); border: 1px solid var(--line); border-radius: 1.75rem;
     padding: clamp(1.5rem, 3.5vw, 3rem);
     display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(1.5rem, 3vw, 3rem);
-    box-shadow: 0 18px 40px rgba(22,20,18,.06);
+    box-shadow: 0 18px 40px rgba(20,33,61,.06);
   }
-  .case-num { font-family: var(--mono); font-size: .8rem; letter-spacing: .12em; color: var(--red); }
+  .case-num { font-family: var(--mono); font-size: .8rem; letter-spacing: .12em; color: var(--accent); }
   .case-title { font-size: clamp(2.4rem, 5vw, 4rem); margin: .5rem 0 .8rem; }
   .case-title .case-sub { display: block; font-size: .5em; line-height: 1.1; margin-top: .35rem; color: var(--ink-2); }
   .case-hook { font-size: 1.08rem; font-weight: 500; color: var(--ink-2); max-width: 32rem; }
   .case-facts { margin-top: 1.4rem; display: grid; gap: .9rem; }
-  .case-facts dt { font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+  .case-facts dt { font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
   .case-facts dd { font-size: .95rem; color: var(--ink-2); margin-top: .15rem; }
   .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1.3rem; }
   .tag { font-family: var(--mono); font-size: .72rem; padding: .3rem .65rem; border-radius: 999px; border: 1px solid var(--line); background: var(--white); color: var(--ink-2); }
   .case-side { display: grid; gap: 1rem; align-content: start; }
   .case-big {
-    background: var(--red); color: var(--white); border-radius: 1.25rem; padding: 1.4rem 1.5rem;
+    background: var(--accent); color: var(--white); border-radius: 1.25rem; padding: 1.4rem 1.5rem;
     display: flex; align-items: center; gap: 1.1rem;
   }
   .case-big .n { font-family: var(--display); font-size: 3.6rem; line-height: 1; }
   .case-big p { font-size: .92rem; line-height: 1.35; }
-  .case-big.todo { background: var(--white); color: var(--ink-2); border: 2px dashed var(--red); }
-  .case-big.todo .n { color: var(--red); }
+  .case-big.todo { background: var(--white); color: var(--ink-2); border: 2px dashed var(--accent); }
+  .case-big.todo .n { color: var(--accent); }
   .diagram { background: var(--white); border: 1px solid var(--line); border-radius: 1.25rem; padding: 1rem; }
   .diagram svg { width: 100%; height: auto; display: block; }
   .diagram figcaption { font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: .5rem; }
   .d-box { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; }
-  .d-box.hot { fill: var(--red); stroke: var(--red); }
+  .d-box.hot { fill: var(--accent); stroke: var(--accent); }
   .d-text { font: 600 12px var(--sans); fill: var(--ink); }
   .d-text.light { fill: var(--white); }
   .d-sub { font: 400 10px var(--mono); fill: var(--muted); }
@@ -253,8 +255,8 @@
     padding: clamp(1.25rem, 2.5vw, 1.9rem); display: flex; flex-direction: column;
     transition: border-color .2s, transform .2s;
   }
-  .card:hover { border-color: var(--red); transform: translateY(-3px); }
-  .card-num { font-family: var(--display); font-size: 2.2rem; line-height: 1; color: var(--red); }
+  .card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .card-num { font-family: var(--display); font-size: 2.2rem; line-height: 1; color: var(--accent); }
   .card-title { font-size: 1.15rem; font-weight: 700; line-height: 1.3; margin: .7rem 0 .6rem; }
   .card-desc { color: var(--ink-2); font-size: .95rem; }
   .card .tags { margin-top: auto; padding-top: 1.2rem; }
@@ -265,16 +267,16 @@
   .journey-bg {
     position: absolute; right: -1rem; top: 2rem; z-index: 0;
     font-size: clamp(8rem, 24vw, 22rem); color: transparent;
-    -webkit-text-stroke: 2px rgba(184,50,42,.22); user-select: none;
+    -webkit-text-stroke: 2px rgba(31,58,104,.2); user-select: none;
   }
   .journey { position: relative; z-index: 1; display: grid; gap: 0; max-width: 60rem; border-left: 2px solid var(--ink); }
   .step { position: relative; padding: 0 0 2.2rem 2rem; }
   .step::before {
     content: ''; position: absolute; left: -9px; top: .35rem; width: 16px; height: 16px;
-    border-radius: 50%; background: var(--paper); border: 3px solid var(--red);
+    border-radius: 50%; background: var(--paper); border: 3px solid var(--accent);
   }
-  .step.now::before { background: var(--red); }
-  .step-when { font-family: var(--mono); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+  .step.now::before { background: var(--accent); }
+  .step-when { font-family: var(--mono); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
   .step-role { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.05; margin-top: .3rem; }
   .step-org { font-weight: 600; color: var(--ink-2); margin-top: .2rem; }
   .step-what { color: var(--muted); margin-top: .35rem; max-width: 42rem; }
@@ -288,15 +290,16 @@
   #skills { background: var(--ink); color: var(--white); padding-left: 0; padding-right: 0; overflow: hidden; }
   #skills .section-head, .skill-groups { padding: 0 var(--pad); }
   #skills .eyebrow { color: rgba(255,255,255,.7); }
+  #skills .accent, #skills .eyebrow .dash { color: var(--accent-soft); }
   .marquee { overflow: hidden; border-block: 1px solid rgba(255,255,255,.14); padding: 1.3rem 0; margin-bottom: 3rem; }
   .marquee-track { display: flex; width: max-content; animation: marquee 32s linear infinite; }
   .marquee-track ul { display: flex; list-style: none; }
   .marquee-track li { font-family: var(--display); text-transform: uppercase; font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1; padding: 0 1.4rem; white-space: nowrap; }
-  .marquee-track li:nth-child(even) { color: var(--red); }
+  .marquee-track li:nth-child(even) { color: var(--accent-soft); }
   .marquee-track li::after { content: '✦'; font-size: .45em; vertical-align: middle; margin-left: 2.8rem; color: rgba(255,255,255,.4); }
   @keyframes marquee { to { transform: translateX(-50%); } }
   .skill-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
-  .skill-groups h3 { font-family: var(--mono); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--red-soft); margin-bottom: .6rem; }
+  .skill-groups h3 { font-family: var(--mono); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-soft); margin-bottom: .6rem; }
   .skill-groups p { color: rgba(255,255,255,.82); font-size: .95rem; }
 
   /* ── contact ── */
@@ -305,9 +308,9 @@
   .contact-text { color: var(--ink-2); max-width: 28rem; }
   .contact-details { margin-top: 2rem; display: grid; gap: .7rem; list-style: none; }
   .contact-details li { display: flex; gap: .8rem; align-items: baseline; font-size: .95rem; }
-  .contact-details .k { font-family: var(--mono); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--red); min-width: 5.5rem; }
+  .contact-details .k { font-family: var(--mono); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); min-width: 5.5rem; }
   .contact-details a { text-decoration: none; border-bottom: 1px solid var(--line); }
-  .contact-details a:hover { color: var(--red); border-color: var(--red); }
+  .contact-details a:hover { color: var(--accent); border-color: var(--accent); }
   .contact-form { background: var(--white); border-radius: 1.75rem; padding: clamp(1.5rem, 3vw, 2.5rem); border: 1px solid var(--line); box-shadow: 0 20px 50px rgba(0,0,0,.07); display: grid; gap: 1.1rem; }
   .form-group { display: grid; gap: .4rem; }
   .form-group label { font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
@@ -316,11 +319,11 @@
     background: var(--paper); border: 1.5px solid transparent; border-radius: .8rem; padding: .85rem 1rem; resize: vertical;
     transition: border-color .2s, background .2s;
   }
-  .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--red); background: var(--white); }
+  .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); background: var(--white); }
   .btn-send { justify-self: start; cursor: pointer; font-family: var(--sans); }
   .btn-send:disabled { opacity: .6; cursor: wait; }
   .form-status { font-size: .9rem; color: #1b7a3a; min-height: 1.3em; }
-  .form-status.error { color: var(--red-dark); }
+  .form-status.error { color: var(--error); }
 
   footer {
     padding: 2rem var(--pad); border-top: 1px solid var(--line);
@@ -328,7 +331,7 @@
     font-size: .85rem; color: var(--muted);
   }
   footer .logo { font-family: var(--display); font-size: 1.3rem; text-transform: uppercase; color: var(--ink); }
-  footer .logo span { color: var(--red); }
+  footer .logo span { color: var(--accent); }
 
   /* ── reveal on scroll (only when JS runs; content is visible without it) ── */
   .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
@@ -398,10 +401,10 @@
 <section id="hero">
   <div class="hero-text">
     <p class="eyebrow">Hi, I'm B. Bhagya Binoy <span class="dash">—</span> Software Engineer</p>
-    <h1 class="hero-title display">Python &amp; Odoo<br/><span class="red">Backends.</span></h1>
+    <h1 class="hero-title display">Python &amp; Odoo<br/><span class="accent">Backends.</span></h1>
     <p class="hero-lead">I build the backends businesses run on: Odoo 18/19 modules for labs, payments and nonprofits, Django and FastAPI APIs, and LLM integrations.</p>
     <div class="hero-cta">
-      <a href="#work" class="btn btn-red">See my work →</a>
+      <a href="#work" class="btn btn-accent">See my work →</a>
       <a href="#contact" class="btn btn-ghost">Get in touch</a>
     </div>
     <div class="hero-meta">
@@ -436,7 +439,7 @@
   <div class="section-head">
     <div>
       <p class="eyebrow"><span class="dash">—</span> Selected work</p>
-      <h2 class="section-title display">Case <span class="red">studies.</span></h2>
+      <h2 class="section-title display">Case <span class="accent">studies.</span></h2>
     </div>
     <p class="counter" aria-hidden="true">15 <small>projects</small></p>
   </div>
@@ -460,7 +463,7 @@
         <div class="case-big todo"><span class="n">?</span><p><strong>Result to add:</strong> one measured outcome (time saved, labs or users live).</p></div>
         <figure class="diagram">
           <svg viewBox="0 0 420 210" role="img" aria-label="Diagram: client portal and lab users connect to the Odoo 19 LIMS core, which moves samples through worksheets, approval and Certificates of Analysis, with e-signatures, audit trail and an AI assistant">
-            <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#161412"/></marker></defs>
+            <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#14213d"/></marker></defs>
             <rect class="d-box" x="8" y="20" width="110" height="52" rx="10"/><text class="d-text" x="63" y="43" text-anchor="middle">Client portal</text><text class="d-sub" x="63" y="60" text-anchor="middle">TOTP · Passkey</text>
             <rect class="d-box" x="8" y="130" width="110" height="52" rx="10"/><text class="d-text" x="63" y="153" text-anchor="middle">Lab users</text><text class="d-sub" x="63" y="170" text-anchor="middle">8 dashboards</text>
             <rect class="d-box hot" x="160" y="60" width="130" height="86" rx="12"/><text class="d-text light" x="225" y="92" text-anchor="middle">Odoo 19 LIMS</text><text class="d-sub light" x="225" y="110" text-anchor="middle">sample → worksheet</text><text class="d-sub light" x="225" y="125" text-anchor="middle">→ approval → CoA</text>
@@ -478,7 +481,7 @@
     <article class="case reveal">
       <div>
         <p class="case-num">02 / 05 · Socius · Odoo 18</p>
-        <h3 class="case-title display">FCS <span class="red">Payment</span> Module</h3>
+        <h3 class="case-title display">FCS <span class="accent">Payment</span> Module</h3>
         <p class="case-hook">A custom Odoo 18 payment provider that connects the NMI gateway to the web shop, the POS and event registration.</p>
         <dl class="case-facts">
           <div><dt>Problem</dt><dd>Payments from three sales channels had to go through one NMI gateway in Odoo, with orders fulfilled automatically once paid.</dd></div>
@@ -542,7 +545,7 @@
     <article class="case reveal">
       <div>
         <p class="case-num">04 / 05 · Spericorn · Django</p>
-        <h3 class="case-title display">LLM REST <span class="red">API</span></h3>
+        <h3 class="case-title display">LLM REST <span class="accent">API</span></h3>
         <p class="case-hook">A Django REST service that runs graph-based AI workflows on self-hosted Llama and OpenAI models.</p>
         <dl class="case-facts">
           <div><dt>Problem</dt><dd>Apps needed one secure API in front of several language models, with fast model serving and sign-in from multiple providers.</dd></div>
@@ -572,7 +575,7 @@
     <article class="case reveal">
       <div>
         <p class="case-num">05 / 05 · Socius · Flask</p>
-        <h3 class="case-title display">Costar <span class="red">ETL</span></h3>
+        <h3 class="case-title display">Costar <span class="accent">ETL</span></h3>
         <p class="case-hook">An enterprise Flask platform that runs data pipelines between Odoo and external systems.</p>
         <dl class="case-facts">
           <div><dt>Problem</dt><dd>Invoices and business data had to move reliably between Odoo and outside systems, with monitoring the team could watch.</dd></div>
@@ -602,7 +605,7 @@
 
   <!-- ALL OTHER PROJECTS: each one in full -->
   <div class="more">
-    <h3 class="display">More <span class="red">projects</span></h3>
+    <h3 class="display">More <span class="accent">projects</span></h3>
     <div class="cards">
       <article class="card reveal">
         <p class="card-num">06</p>
@@ -675,7 +678,7 @@
   <div class="section-head">
     <div>
       <p class="eyebrow"><span class="dash">—</span> The journey so far</p>
-      <h2 class="section-title display">Mechanical engineer <br/><span class="red">to backend engineer.</span></h2>
+      <h2 class="section-title display">Mechanical engineer <br/><span class="accent">to backend engineer.</span></h2>
     </div>
   </div>
 
@@ -728,7 +731,7 @@
   <div class="section-head">
     <div>
       <p class="eyebrow"><span class="dash">—</span> Toolkit</p>
-      <h2 class="section-title display">What I <span class="red">build with.</span></h2>
+      <h2 class="section-title display">What I <span class="accent">build with.</span></h2>
     </div>
   </div>
   <div class="marquee" aria-hidden="true">
@@ -757,7 +760,7 @@
 <section id="contact">
   <div>
     <p class="eyebrow"><span class="dash">—</span> Let's connect</p>
-    <h2 class="contact-title display">Let's build <br/><span class="red">something.</span></h2>
+    <h2 class="contact-title display">Let's build <br/><span class="accent">something.</span></h2>
     <p class="contact-text">Open to new roles, collaborations and good conversations about Python, Odoo and AI backends.</p>
     <ul class="contact-details">
       <li><span class="k">Email</span><a href="mailto:bhagyabinoy@gmail.com">bhagyabinoy@gmail.com</a></li>
@@ -786,7 +789,7 @@
       <textarea id="cf-message" name="message" rows="5" placeholder="Tell me about your project or opportunity..." required></textarea>
     </div>
     <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"/>
-    <button class="btn btn-red btn-send" type="submit">Send message →</button>
+    <button class="btn btn-accent btn-send" type="submit">Send message →</button>
     <p class="form-status" role="status" aria-live="polite"></p>
   </form>
 </section>

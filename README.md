@@ -18,7 +18,7 @@ The site is served by GitHub Pages from the `production` branch.
 
 The five case studies in `#work` each have a dashed "Result to add" box. Replace it with a real, measured number (and delete the `<!-- TODO -->` comment above it) before showing the page to recruiters.
 
-Colours live in the `:root` block at the top of the `<style>`: change `--red`, `--sage`, `--paper` and `--ink` to restyle the whole page.
+Colours live in the `:root` block at the top of the `<style>`: change `--accent` (navy), `--sand-deep`, `--paper` and `--ink` to restyle the whole page. The favicon (`favicon.svg`) and the `theme-color` meta tag use the navy too.
 
 ## Contact form
 
