@@ -235,6 +235,8 @@
   .case-big p { font-size: .92rem; line-height: 1.35; }
   .case-big.todo { background: var(--white); color: var(--ink-2); border: 2px dashed var(--accent); }
   .case-big.todo .n { color: var(--accent); }
+  /* Result boxes are hidden until real numbers are added: delete this line to show them again. */
+  .case-big.todo { display: none; }
   .diagram { background: var(--white); border: 1px solid var(--line); border-radius: 1.25rem; padding: 1rem; }
   .diagram svg { width: 100%; height: auto; display: block; }
   .diagram figcaption { font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: .5rem; }
